@@ -2,6 +2,7 @@ import app from "./infrastructure/http/server";
 import { pool } from './infrastructure/database/postgres/connection';
 
 const PORT = process.env.PORT || 4000;  
+
 async function startServer() {
   try {
     // 🔌 Test de conexión

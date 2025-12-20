@@ -12,7 +12,7 @@ export class AuthController {
       const userRepository = new PostgresUserRepository();
       const useCase = new RegisterUserUseCase(userRepository);
 
-      const user = await useCase.execute({
+      const user = await useCase.register({
         firstName,
         lastName,
         email,
@@ -39,7 +39,7 @@ export class AuthController {
       const userRepository = new PostgresUserRepository();
       const useCase = new LoginUserUseCase(userRepository);
 
-      const result = await useCase.execute(email, password);
+      const result = await useCase.authenticate(email, password);
 
       return res.status(200).json(result);
     } catch (error: any) {
