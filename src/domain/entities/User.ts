@@ -1,10 +1,11 @@
 export class User {
   constructor(
-    public readonly id: number | null,
-    public readonly firstName: string,
-    public readonly lastName: string,
-    public readonly email: string,
-    public readonly phone: string,
-    public readonly password: string
+    public id: number | null,
+    public firstName: string,
+    public lastName: string,
+    public email: string,
+    public phone: string,
+    public password: string,
+    public createdAt?: Date
   ) {}
 }

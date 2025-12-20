@@ -1,5 +1,5 @@
-import app from "./infraestructure/http/server";
-import { pool } from './infraestructure/database/postgres/connection';
+import app from "./infrastructure/http/server";
+import { pool } from './infrastructure/database/postgres/connection';
 
 const PORT = process.env.PORT || 4000;  
 async function startServer() {
