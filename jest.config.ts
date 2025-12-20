@@ -10,4 +10,5 @@ module.exports = {
     ...tsJestTransformCfg,
   },
   testPathIgnorePatterns: ['/dist/'],
+  clearMocks: true,
 };
