@@ -5,7 +5,7 @@ import { UserRepository } from '../../domain/repositories/UserRepository';
 export class RegisterUserUseCase {
   constructor(private userRepository: UserRepository) {}
 
-  async execute(data: {
+  async register(data: {
     firstName: string;
     lastName: string;
     email: string;
