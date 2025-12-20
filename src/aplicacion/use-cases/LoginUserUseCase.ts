@@ -5,7 +5,7 @@ import { JwtService } from '../../infrastructure/auth/JwtService';
 export class LoginUserUseCase {
   constructor(private userRepository: UserRepository) {}
 
-  async execute(email: string, password: string) {
+  async authenticate(email: string, password: string) {
     const user = await this.userRepository.findByEmail(email);
 
     if (!user) {
