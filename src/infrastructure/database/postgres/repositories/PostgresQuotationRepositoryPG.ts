@@ -26,4 +26,12 @@ export class PostgresQuotationRepository {
 
     return result.rows[0];
   }
+  async findById(id: number) {
+    const result = await pool.query(
+      `SELECT * FROM coordinadora.quotations WHERE id = $1`,
+      [id]
+    );
+
+    return result.rows[0] || null;
+  }
 }

@@ -7,13 +7,13 @@ async function startServer() {
   try {
     // 🔌 Test de conexión
     await pool.query('SELECT 1');
-    console.log('✅ Database connected');
+    console.log('Base de datos conectada correctamente');
 
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
+      console.log(`Servidor corriendo en puerto: ${PORT}`);
     });
   } catch (error) {
-    console.error('❌ Database connection failed', error);
+    console.error(' Fallo en conexion a base de datos', error);
     process.exit(1);
   }
 }
