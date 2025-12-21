@@ -1,12 +1,5 @@
 
 import { Pool } from 'pg';
-
-console.log("DB CONFIG:", {
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  db: process.env.DB_NAME,
-});
-
 export const pool = new Pool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
