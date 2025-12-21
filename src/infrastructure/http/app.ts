@@ -9,7 +9,7 @@ import cors from 'cors';
 const app = express();
 
 const corsOptions = {
-  origin: 'http://localhost:3000', // Cambia esto a la URL de tu frontend
+  origin: 'http://localhost:3000',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 };

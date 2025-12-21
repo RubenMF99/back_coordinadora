@@ -5,7 +5,6 @@ export const validateQuotation = (
   res: Response,
   next: NextFunction
 ) => {
-  // 🛡️ Defensa básica
   if (!req.body || typeof req.body !== 'object') {
     return res.status(400).json({
       error: 'INVALID_INPUT',

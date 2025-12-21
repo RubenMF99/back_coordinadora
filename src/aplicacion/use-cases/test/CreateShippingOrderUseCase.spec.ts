@@ -17,7 +17,6 @@ describe('Caso de uso: Crear orden de envío', () => {
   });
 
   it('debe crear una orden de envío cuando la cotización existe y pertenece al usuario', async () => {
-    // Arrange
     quotationRepositoryMock.findById.mockResolvedValue({
       id: 1,
       user_id: 10,
@@ -31,11 +30,9 @@ describe('Caso de uso: Crear orden de envío', () => {
       tracking_number: 'TRK-ABC12345',
       status: 'pending',
     });
-
-    // Act
     const result = await useCase.createOrder(10, 1);
 
-    // Assert
+    
     expect(quotationRepositoryMock.findById).toHaveBeenCalledWith(1);
     expect(shippingOrderRepositoryMock.findByQuotationId).toHaveBeenCalledWith(1);
     expect(shippingOrderRepositoryMock.create).toHaveBeenCalled();
@@ -45,10 +42,9 @@ describe('Caso de uso: Crear orden de envío', () => {
   });
 
   it('debe lanzar QuotationNotFoundError cuando la cotización no existe', async () => {
-    // Arrange
     quotationRepositoryMock.findById.mockResolvedValue(null);
 
-    // Act + Assert
+    
     await expect(useCase.createOrder(10, 99))
       .rejects
       .toBeInstanceOf(QuotationNotFoundError);
@@ -57,13 +53,12 @@ describe('Caso de uso: Crear orden de envío', () => {
   });
 
   it('debe lanzar QuotationNotFoundError cuando la cotización no pertenece al usuario autenticado', async () => {
-    // Arrange
     quotationRepositoryMock.findById.mockResolvedValue({
       id: 1,
-      user_id: 999, // otro usuario
+      user_id: 999, 
     });
 
-    // Act + Assert
+    
     await expect(useCase.createOrder(10, 1))
       .rejects
       .toBeInstanceOf(QuotationNotFoundError);
@@ -72,7 +67,6 @@ describe('Caso de uso: Crear orden de envío', () => {
   });
 
   it('debe lanzar QuotationAlreadyUsedError cuando la cotización ya fue utilizada', async () => {
-    // Arrange
     quotationRepositoryMock.findById.mockResolvedValue({
       id: 1,
       user_id: 10,
@@ -83,7 +77,7 @@ describe('Caso de uso: Crear orden de envío', () => {
       quotation_id: 1,
     });
 
-    // Act + Assert
+    
     await expect(useCase.createOrder(10, 1))
       .rejects
       .toBeInstanceOf(QuotationAlreadyUsedError);
