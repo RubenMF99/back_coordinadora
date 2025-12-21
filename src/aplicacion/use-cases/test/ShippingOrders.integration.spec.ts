@@ -1,5 +1,5 @@
 import request from 'supertest';
-import app from '../../../infrastructure/http/server'; 
+import app from '../../../infrastructure/http/app'; 
 import { pool } from '../../../infrastructure/database/postgres/connection';
 
 let token: string;
@@ -91,4 +91,7 @@ describe('HU3 - Integración: Crear orden de envío', () => {
     expect(res.body.error).toBe('QUOTATION_ALREADY_USED');
   });
 
+});
+afterAll(async () => {
+  await pool.end(); 
 });
