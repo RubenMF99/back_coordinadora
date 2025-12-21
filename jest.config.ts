@@ -9,6 +9,8 @@ module.exports = {
   transform: {
     ...tsJestTransformCfg,
   },
+  setupFiles: ['<rootDir>/jest.setup.ts'],
   testPathIgnorePatterns: ['/dist/'],
   clearMocks: true,
+  testMatch: ['**/test/**/*.spec.ts'],
 };

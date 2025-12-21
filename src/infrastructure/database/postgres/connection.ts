@@ -1,9 +1,11 @@
 
-import dotenv from 'dotenv';
 import { Pool } from 'pg';
-import path from 'path';
 
-dotenv.config({ path: path.resolve(__dirname, '../../../config/.env') });
+console.log("DB CONFIG:", {
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  db: process.env.DB_NAME,
+});
 
 export const pool = new Pool({
   host: process.env.DB_HOST,
