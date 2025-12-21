@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { UpdateShippingOrderStatusUseCase } from "../../../aplicacion/use-cases/UpdateShippingOrderStatusUseCase";
+import { getIO } from "../../websocket/socket";
 
 export class UpdateShippingOrderStatusController {
   constructor(
@@ -11,22 +12,24 @@ export class UpdateShippingOrderStatusController {
       const orderId = Number(req.params.id);
       const { status } = req.body;
 
-      if (!status) {
-        return res.status(400).json({
-          message: "El estado es requerido",
-        });
-      }
+      const result =
+        await this.updateShippingOrderStatusUseCase.updateShippingOrderStatus(
+          orderId,
+          status
+        );
 
-      await this.updateShippingOrderStatusUseCase.updateShippingOrderStatus(
-        orderId,
-        status
-      );
+      const io = getIO();
+      io.to(`user-${result.userId}`).emit("shipping-status-updated", {
+        orderId: result.id,
+        status: result.status,
+        createdAt: new Date(),
+      });
 
       return res.status(200).json({
         message: "Estado del envío actualizado correctamente",
       });
     } catch (error: any) {
-      return res.status(400).json({
+      return res.status(404).json({
         message: error.message,
       });
     }
