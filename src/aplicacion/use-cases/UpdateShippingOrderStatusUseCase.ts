@@ -1,5 +1,4 @@
 import { ShippingOrderRepository } from "../../domain/repositories/ShippingOrderRepository";
-import { emitShippingStatusUpdated } from "../../infrastructure/websocket/socketEvents";
 
 export class UpdateShippingOrderStatusUseCase {
   constructor(
@@ -9,16 +8,20 @@ export class UpdateShippingOrderStatusUseCase {
   async updateShippingOrderStatus(
     orderId: number,
     newStatus: string
-  ): Promise<void> {
+  ): Promise<{
+    id: number;
+    status: string;
+    userId: number;
+  }> {
     const result = await this.shippingOrderRepository.updateStatus(
       orderId,
       newStatus
     );
 
-    emitShippingStatusUpdated(result.userId, {
-      orderId: result.id,
-      status: result.status,
-      createdAt: new Date(),
-    });
+    if (!result) {
+      throw new Error("Orden de envío no encontrada");
+    }
+
+    return result;
   }
 }

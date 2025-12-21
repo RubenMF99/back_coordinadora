@@ -11,7 +11,7 @@ jest.mock("../../../infrastructure/cache/redis", () => ({
   },
 }));
 
-describe("CreateQuotationUseCase", () => {
+describe("Crear caso de uso de cotización", () => {
   let useCase: CreateQuotationUseCase;
 
   beforeEach(() => {
@@ -24,8 +24,7 @@ describe("CreateQuotationUseCase", () => {
     );
   });
 
-  it("should create a quotation with correct charged weight", async () => {
-    // Arrange
+  it("Debería crear una cotización con el peso cobrado correcto", async () => {
     rateRepositoryMock.findRate.mockResolvedValue({
       id: 1,
       price: 20000,
@@ -36,7 +35,6 @@ describe("CreateQuotationUseCase", () => {
       price: 20000,
     });
 
-    // Act
     const result = await useCase.createQuotation({
       userId: 1,
       origin: "BOG",
@@ -49,15 +47,14 @@ describe("CreateQuotationUseCase", () => {
       destinationAddressId: 2,
     });
 
-    // Assert
+    
     expect(redis.get).toHaveBeenCalled();
     expect(rateRepositoryMock.findRate).toHaveBeenCalled();
     expect(quotationRepositoryMock.create).toHaveBeenCalled();
     expect(result.price).toBe(20000);
   });
 
-  it("should throw RateNotFoundError when rate does not exist", async () => {
-    // Arrange
+  it("Debería lanzar RateNotFoundError cuando la tasa no existe", async () => {
     rateRepositoryMock.findRate.mockResolvedValue(null);
 
     const data = {
@@ -72,7 +69,6 @@ describe("CreateQuotationUseCase", () => {
       destinationAddressId: 2,
     };
 
-    // Act + Assert
     await expect(useCase.createQuotation(data))
       .rejects
       .toBeInstanceOf(RateNotFoundError);

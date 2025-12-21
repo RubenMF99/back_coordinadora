@@ -13,7 +13,7 @@ export const errorHandler = (
       message: err.message,
     });
   }
-  console.error('❌ Unhandled error:', err);
+  console.error(' Errorhandled:', err);
 
   return res.status(500).json({
     error: 'INTERNAL_ERROR',

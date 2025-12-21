@@ -15,14 +15,11 @@ const PORT = process.env.PORT || 4000;
 
 async function startServer() {
   try {
-    // 1️⃣ Verificar conexión DB
     await pool.query("SELECT 1");
     console.log("Base de datos conectada correctamente");
     const server = http.createServer(app);
 
     initSocket(server);
-
-    // 4️⃣ Levantar servidor
     server.listen(PORT, () => {
       console.log(`Servidor corriendo en puerto: ${PORT}`);
     });
