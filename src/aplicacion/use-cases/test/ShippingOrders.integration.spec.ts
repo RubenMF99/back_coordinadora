@@ -5,7 +5,7 @@ import { pool } from '../../../infrastructure/database/postgres/connection';
 let token: string;
 let quotationId: number;
 
-describe('HU3 - Integración: Crear orden de envío', () => {
+describe('Integración: Crear orden de envío', () => {
 
   beforeAll(async () => {
     await pool.query('DELETE FROM coordinadora.shipping_orders');

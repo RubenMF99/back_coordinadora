@@ -69,7 +69,7 @@ export class PostgresShippingOrderRepository {
     await pool.query("BEGIN");
 
     try {
-      // 1️⃣ Actualizar estado actual
+      
       const orderResult = await pool.query(
         `
       UPDATE coordinadora.shipping_orders
@@ -84,7 +84,6 @@ export class PostgresShippingOrderRepository {
         throw new Error("Orden no encontrada");
       }
 
-      // 2️⃣ Guardar histórico
       await pool.query(
         `
       INSERT INTO coordinadora.shipping_order_status_history
@@ -94,7 +93,6 @@ export class PostgresShippingOrderRepository {
         [orderId, newStatus]
       );
 
-      // 3️⃣ Obtener userId (para socket)
       const userResult = await pool.query(
         `
       SELECT q.user_id
