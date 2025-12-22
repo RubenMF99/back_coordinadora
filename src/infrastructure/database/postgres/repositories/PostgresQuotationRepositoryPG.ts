@@ -1,4 +1,4 @@
-import { pool } from '../connection';
+import { pool } from '../connection'
 
 export class PostgresQuotationRepository {
   async create(data: any) {
@@ -6,7 +6,7 @@ export class PostgresQuotationRepository {
       `INSERT INTO coordinadora.quotations
       (real_weight, volumetric_weight, charged_weight,
        height, width, length, price,
-       user_id, rate_id, origin_address_id, destination_address_id)
+       user_id, rate_id, origin, destination)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
       RETURNING *`,
       [
@@ -19,19 +19,19 @@ export class PostgresQuotationRepository {
         data.price,
         data.userId,
         data.rateId,
-        data.originAddressId,
-        data.destinationAddressId,
+        data.origin,
+        data.destination
       ]
-    );
+    )
 
-    return result.rows[0];
+    return result.rows[0]
   }
   async findById(id: number) {
     const result = await pool.query(
       `SELECT * FROM coordinadora.quotations WHERE id = $1`,
       [id]
-    );
+    )
 
-    return result.rows[0] || null;
+    return result.rows[0] || null
   }
 }
