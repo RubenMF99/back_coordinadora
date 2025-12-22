@@ -1,20 +1,20 @@
-import { pool } from "../connection";
+import { pool } from '../connection'
 
 export class PostgresShippingOrderRepository {
   async findByQuotationId(quotationId: number) {
     const result = await pool.query(
       `SELECT * FROM coordinadora.shipping_orders WHERE quotation_id = $1`,
       [quotationId]
-    );
-    return result.rows[0] || null;
+    )
+    return result.rows[0] || null
   }
 
   async create(data: {
-    quotationId: number;
-    trackingNumber: string;
-    status: string;
+    quotationId: number
+    trackingNumber: string
+    status: string
   }) {
-    await pool.query("BEGIN");
+    await pool.query('BEGIN')
 
     try {
       const result = await pool.query(
@@ -23,34 +23,34 @@ export class PostgresShippingOrderRepository {
        VALUES ($1, $2, $3)
        RETURNING *`,
         [data.quotationId, data.trackingNumber, data.status]
-      );
+      )
 
       await pool.query(
         `INSERT INTO coordinadora.shipping_order_status_history
        (shipping_order_id, status)
        VALUES ($1, $2)`,
         [result.rows[0].id, result.rows[0].status]
-      );
+      )
 
-      await pool.query("COMMIT");
-      return result.rows[0];
+      await pool.query('COMMIT')
+      return result.rows[0]
     } catch (error) {
-      await pool.query("ROLLBACK");
-      throw error;
+      await pool.query('ROLLBACK')
+      throw error
     }
   }
 
   async findByIdWithHistory(orderId: number, userId: number) {
     const orderQuery = `
-    SELECT so.id, so.tracking_number, so.status
+    SELECT so.id, so.tracking_number, so.status, q.origin, q.destination
     FROM coordinadora.shipping_orders so
     INNER JOIN coordinadora.quotations q ON q.id = so.quotation_id
     WHERE so.id = $1 AND q.user_id = $2
-  `;
+  `
 
-    const orderResult = await pool.query(orderQuery, [orderId, userId]);
+    const orderResult = await pool.query(orderQuery, [orderId, userId])
 
-    if (orderResult.rowCount === 0) return null;
+    if (orderResult.rowCount === 0) return null
 
     const historyResult = await pool.query(
       `SELECT status, created_at
@@ -58,18 +58,17 @@ export class PostgresShippingOrderRepository {
      WHERE shipping_order_id = $1
      ORDER BY created_at ASC`,
       [orderId]
-    );
+    )
 
     return {
       ...orderResult.rows[0],
       history: historyResult.rows,
-    };
+    }
   }
   async updateStatus(orderId: number, newStatus: string) {
-    await pool.query("BEGIN");
+    await pool.query('BEGIN')
 
     try {
-      
       const orderResult = await pool.query(
         `
       UPDATE coordinadora.shipping_orders
@@ -78,10 +77,10 @@ export class PostgresShippingOrderRepository {
       RETURNING id, status, quotation_id
       `,
         [newStatus, orderId]
-      );
+      )
 
       if (orderResult.rowCount === 0) {
-        throw new Error("Orden no encontrada");
+        throw new Error('Orden no encontrada')
       }
 
       await pool.query(
@@ -91,7 +90,7 @@ export class PostgresShippingOrderRepository {
       VALUES ($1, $2)
       `,
         [orderId, newStatus]
-      );
+      )
 
       const userResult = await pool.query(
         `
@@ -100,18 +99,18 @@ export class PostgresShippingOrderRepository {
       WHERE q.id = $1
       `,
         [orderResult.rows[0].quotation_id]
-      );
+      )
 
-      await pool.query("COMMIT");
+      await pool.query('COMMIT')
 
       return {
         id: orderResult.rows[0].id,
         status: orderResult.rows[0].status,
         userId: userResult.rows[0].user_id,
-      };
+      }
     } catch (error) {
-      await pool.query("ROLLBACK");
-      throw error;
+      await pool.query('ROLLBACK')
+      throw error
     }
   }
 }
