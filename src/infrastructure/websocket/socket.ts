@@ -6,19 +6,22 @@ let io: Server;
 export const initSocket = (server: http.Server) => {
   io = new Server(server, {
     cors: {
-      origin: "http://localhost:3000",
+      origin: "*", 
     },
   });
 
   io.on("connection", (socket) => {
-    console.log("Cliente conectado:", socket.id);
+    console.info(`[Socket] Cliente conectado: ${socket.id}`);
 
     socket.on("join-user-room", (userId: number) => {
       socket.join(`user-${userId}`);
+      console.debug(`[Socket] ${socket.id} unido a user-${userId}`);
     });
 
-    socket.on("disconnect", () => {
-      console.log("Cliente desconectado:", socket.id);
+    socket.on("disconnect", (reason) => {
+      console.info(
+        `[Socket] Cliente desconectado: ${socket.id} (${reason})`
+      );
     });
   });
 
