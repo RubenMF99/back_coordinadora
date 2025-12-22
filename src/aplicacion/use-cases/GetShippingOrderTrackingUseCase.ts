@@ -1,5 +1,5 @@
-import { ShippingOrderRepository } from "../../domain/repositories/ShippingOrderRepository";
-import { ShippingOrder } from "../../domain/entities/ShippingOrder";
+import { ShippingOrderRepository } from '../../domain/repositories/ShippingOrderRepository'
+import { ShippingOrder } from '../../domain/entities/ShippingOrder'
 
 export class GetShippingOrderTrackingUseCase {
   constructor(
@@ -10,24 +10,25 @@ export class GetShippingOrderTrackingUseCase {
     orderId: number,
     userId: number
   ): Promise<ShippingOrder> {
-    const order =
-      await this.shippingOrderRepository.findByIdWithHistory(
-        orderId,
-        userId
-      );
+    const order = await this.shippingOrderRepository.findByIdWithHistory(
+      orderId,
+      userId
+    )
 
     if (!order) {
-      throw new Error("Orden de envío no encontrada");
+      throw new Error('Orden de envío no encontrada')
     }
 
     return {
       id: order.id,
       trackingNumber: order.tracking_number,
       status: order.status,
+      origin: order.origin,
+      destination: order.destination,
       history: order.history.map((h) => ({
         status: h.status,
         createdAt: h.created_at,
       })),
-    };
+    }
   }
 }
