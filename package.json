@@ -12,6 +12,8 @@
   "author": "Ruben Martinez",
   "license": "ISC",
   "dependencies": {
+    "@reduxjs/toolkit": "^2.11.2",
+    "axios": "^1.13.2",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "crypto": "^1.0.1",
@@ -20,6 +22,7 @@
     "ioredis": "^5.8.2",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.16.3",
+    "react-router": "^7.11.0",
     "socket.io": "^4.8.1",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
