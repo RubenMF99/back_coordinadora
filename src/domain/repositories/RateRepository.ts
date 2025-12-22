@@ -1,7 +1,18 @@
+export interface Rate {
+  id: number
+  origin: string
+  destination: string
+  minWeight: number
+  maxWeight: number
+  price: number
+}
+
 export interface RateRepository {
   findRate(
     origin: string,
     destination: string,
     weight: number
-  ): Promise<{ id: number; price: number } | null>;
+  ): Promise<Pick<Rate, 'id' | 'price'> | null>
+
+  findAll(): Promise<Rate[]>
 }
