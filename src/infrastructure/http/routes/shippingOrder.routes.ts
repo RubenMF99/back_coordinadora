@@ -50,7 +50,7 @@ const updateShippingOrderStatusController =
  *         description: Orden no encontrada
  */
 shippingOrderRoutes.get(
-  "/:id/tracking",
+  "/:id",
   authMiddleware,
   (req, res) => shippingOrderTrackingController.getTracking(req, res)
 );
